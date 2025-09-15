@@ -1,5 +1,7 @@
 # 🎓 Stage 0 — Opening & Our First App
 
+> 🎬 **This stage includes animated introductions to help visualize DevOps concepts and our project goals!**
+
 ---
 
 ## Part 1: Opening & DevOps Introduction
@@ -27,7 +29,9 @@ Welcome to a hands-on journey through modern DevOps practices. We'll start with 
 
 **"Who has heard 'It works on my machine' before?"**
 
-*[Shows meme: Developer saying "It works on my machine" vs Operations saying "But it doesn't work in production"]*
+
+
+> ![Screenshot: "It works on my machine"](../images/itworksonmymachine.jpg)
 
 This phrase represents the classic divide between development and operations teams. Today, we'll experience this problem firsthand and learn how DevOps practices solve it. This scenario is familiar to most developers and operations professionals.
 
@@ -36,6 +40,13 @@ This phrase represents the classic divide between development and operations tea
 **3 — What is DevOps?**
 
 **DevOps = Culture + Practices + Tools**
+
+> 🎬 **Watch the DevOps Introduction Animation**
+> 
+> <video width="800" controls>
+>   <source src="../images/DevOpsIntro.mp4" type="video/mp4">
+>   Your browser does not support the video tag.
+> </video>
 
 DevOps unites development and operations through:
 
@@ -89,6 +100,13 @@ Each stage builds on the previous one, creating a complete DevOps pipeline.
 ---
 
 **6 — Today's Goal (Stage 0)**
+
+> 🎬 **Watch Our Starter Project Overview**
+> 
+> <video width="800" controls>
+>   <source src="../images/PythonAPI.mp4" type="video/mp4">
+>   Your browser does not support the video tag.
+> </video>
 
 **What We'll Accomplish:**
 
