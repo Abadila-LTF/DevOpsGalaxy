@@ -1,0 +1,54 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  LATEST_TAG: $CI_REGISTRY_IMAGE:latest
+
+test:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -r requirements.txt
+    - pytest -q --junitxml=test-results.xml
+  artifacts:
+    reports:
+      junit: test-results.xml
+    paths:
+      - test-results.xml
+    expire_in: 1 week
+
+build:
+  stage: build
+  image: docker:25
+  services: 
+    - docker:dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" $CI_REGISTRY
+  script:
+    - docker build -t "$IMAGE_TAG" .
+    - docker build -t "$LATEST_TAG" .
+    - docker push "$IMAGE_TAG"
+    - docker push "$LATEST_TAG"
+  only:
+    - main
+    - develop
+
+deploy:
+  stage: deploy
+  image: alpine/k8s:1.29.3
+  before_script:
+    - echo "$KUBE_CONFIG" | base64 -d > kubeconfig
+    - export KUBECONFIG=$PWD/kubeconfig
+  script:
+    - kubectl -n devops-galaxy set image deployment/galaxy-web web=$IMAGE_TAG
+    - kubectl -n devops-galaxy rollout status deploy/galaxy-web
+  environment:
+    name: dev
+    url: http://galaxy.local
+  only:
+    - main
+    - tags
+  when: manual

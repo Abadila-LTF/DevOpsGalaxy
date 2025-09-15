@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-allow-client-only
+  labels:
+    app: galaxy-web
+spec:
+  podSelector:
+    matchLabels:
+      app: galaxy-web
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              run: curl-client
+      ports:
+        - protocol: TCP
+          port: 8000

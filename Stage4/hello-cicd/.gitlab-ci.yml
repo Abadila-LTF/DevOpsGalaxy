@@ -1,0 +1,12 @@
+stages:
+  - test
+
+hello_job:
+  stage: test
+  script:
+    - echo "Hello, GitLab CI/CD!"
+    - date
+    - echo "This job ran automatically!"
+    - echo "Pipeline triggered by commit: $CI_COMMIT_SHA"
+    - echo "Branch: $CI_COMMIT_REF_NAME"
+    - echo "Author: $GITLAB_USER_NAME"
