@@ -44,7 +44,7 @@ This phrase represents the classic divide between development and operations tea
 > 🎬 **Watch the DevOps Introduction Animation**
 > 
 > <video width="800" controls>
->   <source src="../images/DevOpsIntro.mp4" type="video/mp4">
+>   <source src="https://raw.githubusercontent.com/Abadila-LTF/DevOpsGalaxy/main/images/DevOpsIntro.mp4" type="video/mp4">
 >   Your browser does not support the video tag.
 > </video>
 
@@ -104,7 +104,7 @@ Each stage builds on the previous one, creating a complete DevOps pipeline.
 > 🎬 **Watch Our Starter Project Overview**
 > 
 > <video width="800" controls>
->   <source src="../images/PythonAPI.mp4" type="video/mp4">
+>   <source src="https://raw.githubusercontent.com/Abadila-LTF/DevOpsGalaxy/main/images/PythonAPI.mp4" type="video/mp4">
 >   Your browser does not support the video tag.
 > </video>
 
