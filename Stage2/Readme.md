@@ -12,6 +12,16 @@
 
 ---
 
+## 🎬 Visual Introduction
+
+### **The Multi-Container Problem**
+![Multi-Container Problem](../images/MultiContainerProblem.gif)
+
+*Why managing multiple containers manually becomes complex*
+
+
+---
+
 ## 📑 Course Content
 
 **1 — Transition from Docker**
@@ -67,6 +77,8 @@ The YAML file describes **what** you want, not **how** to get there. This makes 
 
 **4 — Practice Plan**
 
+
+
 **What We'll Accomplish:**
 
 1. Write a `docker-compose.yml` file
@@ -113,6 +125,11 @@ Docker Compose solves the local development problem, but production environments
 ---
 
 ## 🧑‍💻 Practice (Lab)
+
+### **Docker Compose Solution**
+![Docker Compose in Action](../images/DockerComposeAction.gif)
+
+*How Docker Compose orchestrates multiple services with one command*
 
 ### **Step 1 — Create docker-compose.yml**
 
