@@ -43,7 +43,7 @@ This phrase represents the classic divide between development and operations tea
 
 > 🎬 **Watch the DevOps Introduction Animation**
 > 
-> [📺 **Click here to watch DevOpsIntro.mp4**](https://github.com/Abadila-LTF/DevOpsGalaxy/blob/main/images/DevOpsIntro.mp4)
+> ![DevOps Introduction Animation](../images/DevOpsIntro.gif)
 
 DevOps unites development and operations through:
 
@@ -100,7 +100,7 @@ Each stage builds on the previous one, creating a complete DevOps pipeline.
 
 > 🎬 **Watch Our Starter Project Overview**
 > 
-> [📺 **Click here to watch PythonAPI.mp4**](https://github.com/Abadila-LTF/DevOpsGalaxy/blob/main/images/PythonAPI.mp4)
+> ![Python API Project Overview](../images/PythonAPI.gif)
 
 **What We'll Accomplish:**
 

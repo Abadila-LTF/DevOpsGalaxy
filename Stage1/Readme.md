@@ -37,7 +37,7 @@ We've built our Flask app and discovered the classic "works on my machine" probl
 
 These problems create friction between development and operations teams, slowing down delivery and increasing errors.
 
-[📺 **Click here to watch DockerProblem.mp4**](https://github.com/Abadila-LTF/DevOpsGalaxy/blob/main/images/DockerProblem.mp4)
+![Docker Problem & Solution](../images/DockerProblem.gif)
 
 ---
 
@@ -96,7 +96,7 @@ Understanding these concepts is crucial for effective Docker usage.
 
 This hands-on approach will give you practical Docker experience.
 
-[📺 **Click here to watch DockerAction.mp4**](https://github.com/Abadila-LTF/DevOpsGalaxy/blob/main/images/DockerAction.mp4)
+![Docker in Action - Complete Workflow](../images/DockerAction.gif)
 
 ---
 
