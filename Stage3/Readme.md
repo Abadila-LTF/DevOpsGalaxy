@@ -435,3 +435,77 @@ chmod +x cleanup.sh
 # Windows
 cleanup.bat
 ```
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Kubernetes Issues:
+
+**1. "kubectl command not found"**
+- Install kubectl: `brew install kubernetes-cli` (macOS) or follow [official guide](https://kubernetes.io/docs/tasks/tools/)
+- Verify installation: `kubectl version --client`
+
+**2. "minikube command not found"**
+- Install minikube: `brew install minikube` (macOS) or follow [official guide](https://minikube.sigs.k8s.io/docs/start/)
+- Verify installation: `minikube version`
+
+**3. "Docker is not running"**
+- Start Docker Desktop
+- Verify: `docker info`
+
+**4. "ImagePullBackOff" or "ErrImagePull"**
+- Check if image exists: `docker pull alaktif9/devops-galaxy:v1`
+- Verify image name in deployment.yaml matches your Docker Hub username
+- Check Docker Hub credentials if using private images
+
+**5. "Pod stuck in Pending state"**
+- Check node resources: `kubectl describe nodes`
+- Check pod events: `kubectl describe pod <pod-name>`
+- Verify resource requests/limits in deployment.yaml
+
+**6. "Service not accessible"**
+- Check service endpoints: `kubectl get endpoints`
+- Verify service selector matches pod labels
+- Test with port-forward: `kubectl port-forward svc/galaxy-web 8080:80`
+
+**7. "Ingress not working"**
+- Check ingress controller: `kubectl get pods -n ingress-nginx`
+- Start minikube tunnel: `minikube tunnel` (in separate terminal)
+- Add host entry: `echo "127.0.0.1 galaxy.local" | sudo tee -a /etc/hosts`
+- Wait for tunnel to establish (can take 1-2 minutes)
+
+**8. "Health checks failing"**
+- Check pod logs: `kubectl logs <pod-name>`
+- Verify health check endpoints exist in application
+- Check probe timing (initialDelaySeconds, periodSeconds)
+
+**9. "Cluster not responding"**
+- Check cluster status: `kubectl cluster-info`
+- Restart minikube: `minikube stop && minikube start`
+- Check system resources (CPU, memory, disk)
+
+**10. "Permission denied" on scripts**
+- Make scripts executable: `chmod +x *.sh`
+- Check file permissions: `ls -la *.sh`
+
+### Advanced Debugging:
+
+**Check all resources:**
+```bash
+kubectl get all -n devops-galaxy
+kubectl describe deployment galaxy-web
+kubectl logs -f deployment/galaxy-web
+```
+
+**Test scaling:**
+```bash
+kubectl scale deployment galaxy-web --replicas=3
+kubectl get pods -w  # Watch pods being created
+```
+
+**Test self-healing:**
+```bash
+kubectl delete pod <pod-name>
+kubectl get pods  # Should see new pod created automatically
+```

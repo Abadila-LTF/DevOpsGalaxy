@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: registry.gitlab.com/<group>/<project>/devops-galaxy:v1
+          image: alaktif9/devops-galaxy:v1
           ports:
             - containerPort: 8000
           env:

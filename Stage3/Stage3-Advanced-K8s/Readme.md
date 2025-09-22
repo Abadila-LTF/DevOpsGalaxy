@@ -116,19 +116,20 @@ minikube service galaxy-web --url
 # Returns a URL you can open in browser
 ```
 
-### C3) Ingress (Clean HTTP Entry)
+### C3) Service Access (Clean HTTP Entry)
 
-If you enabled Ingress earlier:
+Access your service directly through minikube:
 
 ```bash
-minikube addons enable ingress
-kubectl apply -f ../k8s/ingress.yaml
+# Get the service URL (run in background)
+minikube service galaxy-web --url &
 
-# Update /etc/hosts (macOS/Linux) or C:\Windows\System32\drivers\etc\hosts (Windows)
-# Add: 127.0.0.1 galaxy.local
-
-curl -s http://galaxy.local/
+# Test the application (use the URL returned above)
+curl -s http://127.0.0.1:<PORT>/
+curl -s http://127.0.0.1:<PORT>/healthz
 ```
+
+**Note:** The port number will be different each time. Use the URL returned by the `minikube service` command.
 
 ---
 
@@ -349,4 +350,86 @@ chmod +x cleanup-networking.sh
 
 # Windows
 cleanup-networking.bat
+```
+
+---
+
+## 🔧 Troubleshooting Advanced Networking
+
+### Common Issues:
+
+**1. Network Policies Not Working**
+- **Issue**: Network policies are created but traffic is not blocked
+- **Cause**: Minikube's default CNI doesn't support network policies
+- **Solution**: Use a CNI that supports network policies:
+  ```bash
+  # Stop current cluster
+  minikube stop
+  
+  # Start with Calico CNI (supports network policies)
+  minikube start --cni=calico
+  
+  # Or use kind with Calico
+  kind create cluster --config=kind-config.yaml
+  ```
+
+**2. DNS Resolution Fails**
+- **Issue**: `dig` commands return no results
+- **Cause**: CoreDNS not running or misconfigured
+- **Solution**: Check CoreDNS pods:
+  ```bash
+  kubectl get pods -n kube-system | grep coredns
+  kubectl logs -n kube-system -l k8s-app=kube-dns
+  ```
+
+**3. Service-to-Service Communication Fails**
+- **Issue**: Pods can't reach services by DNS name
+- **Cause**: Network connectivity or DNS issues
+- **Solution**: Test with netshoot pod:
+  ```bash
+  kubectl run netshoot --rm -it --image=nicolaka/netshoot -- /bin/bash
+  # Inside pod: nslookup galaxy-web.default.svc.cluster.local
+  ```
+
+**4. Headless Service Returns No IPs**
+- **Issue**: `dig` on headless service returns empty
+- **Cause**: No pods match the service selector
+- **Solution**: Check pod labels and service selector:
+  ```bash
+  kubectl get pods --show-labels
+  kubectl get svc galaxy-web-headless -o yaml
+  ```
+
+**5. Load Balancing Not Working**
+- **Issue**: All requests go to same pod
+- **Cause**: Session affinity enabled or single pod
+- **Solution**: Check service configuration:
+  ```bash
+  kubectl get svc galaxy-web -o yaml | grep -A5 sessionAffinity
+  kubectl scale deployment galaxy-web --replicas=3
+  ```
+
+### Advanced Debugging:
+
+**Check Network Policies:**
+```bash
+kubectl get networkpolicies
+kubectl describe networkpolicy <policy-name>
+```
+
+**Test Network Connectivity:**
+```bash
+# From inside a pod
+kubectl exec -it <pod-name> -- sh
+# Test connectivity
+curl -v <service-name>.<namespace>.svc.cluster.local
+```
+
+**Monitor Network Traffic:**
+```bash
+# Watch endpoints
+kubectl get endpoints -w
+
+# Check service endpoints
+kubectl get endpointslices -l kubernetes.io/service-name=galaxy-web
 ```
