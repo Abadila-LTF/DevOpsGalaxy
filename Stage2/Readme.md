@@ -352,3 +352,36 @@ down.bat
 **Test the application:**
 - Visit `http://127.0.0.1:8000/` to see database connection status
 - Visit `http://127.0.0.1:8000/healthz` for health check
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Docker Compose Issues:
+
+**1. "Port 8000 is already in use"**
+- Check if there's a local Flask app running: `lsof -i :8000`
+- Stop any local Python processes: `pkill -f "python app.py"`
+- Or use a different port in docker-compose.yml
+
+**2. "Database connection failed"**
+- Wait for PostgreSQL to fully start (can take 10-30 seconds)
+- Check database logs: `docker compose logs db`
+- Verify environment variables: `docker exec galaxy-web env | grep DATABASE`
+
+**3. "Container keeps restarting"**
+- Check container logs: `docker compose logs web`
+- Verify the app.py file is correct
+- Check if all dependencies are installed
+
+**4. "Permission denied" on scripts**
+- Make scripts executable: `chmod +x up.sh down.sh`
+
+**5. "Docker Compose not found"**
+- Install Docker Desktop (includes Docker Compose)
+- Or install separately: `pip install docker-compose`
+
+**6. "Services won't start"**
+- Check Docker is running: `docker info`
+- Verify docker-compose.yml syntax
+- Check available disk space and memory

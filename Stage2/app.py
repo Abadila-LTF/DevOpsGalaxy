@@ -18,7 +18,7 @@ def root():
         conn.close()
     except Exception as e:
         db_status = f"error: {str(e)}"
-    return jsonify(message="Hello from Galaxy!", database=db_status)
+    return jsonify(message="Hello from Galaxy! Database is " + db_status)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)
