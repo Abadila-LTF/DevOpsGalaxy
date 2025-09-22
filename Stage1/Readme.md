@@ -7,7 +7,7 @@
 - Understand **why Docker exists** (the problem it solves).
 - Learn Docker **core concepts**: image, container, registry, layer.
 - Practice building and running a Docker container for our Python app.
-- Push the image to **GitLab Container Registry**.
+- Push the image to **Docker Hub**.
 - Run and test the app inside the container.
 - Discover limitations → prepare for Compose (Stage 2).
 
@@ -168,28 +168,40 @@ pip list
 exit
 ```
 
-### **Step 5 — Push to GitLab Container Registry**
+### **Step 5 — Push to Docker Hub**
 
-1. **Login to GitLab Registry:**
+**Prerequisites:**
+- Create a free Docker Hub account at [hub.docker.com](https://hub.docker.com)
+- Note your Docker Hub username
+
+1. **Login to Docker Hub:**
    ```bash
-   docker login registry.gitlab.com
+   docker login
    ```
+   Enter your Docker Hub username and password when prompted.
 
 2. **Tag and push the image:**
    ```bash
-   docker tag devops-galaxy:local registry.gitlab.com/<group>/<project>/devops-galaxy:v1
-   docker push registry.gitlab.com/<group>/<project>/devops-galaxy:v1
+   # Replace 'yourusername' with your actual Docker Hub username
+   docker tag devops-galaxy:local yourusername/devops-galaxy:v1
+   docker push yourusername/devops-galaxy:v1
+   ```
+
+3. **Verify the push:**
+   ```bash
+   # Check your images on Docker Hub
+   docker search yourusername/devops-galaxy
    ```
 
 ### **Step 6 — Pull and Run Anywhere**
 
 **On another machine or cloud VM:**
 ```bash
-# Pull the image
-docker pull registry.gitlab.com/<group>/<project>/devops-galaxy:v1
+# Pull the image (replace 'yourusername' with your Docker Hub username)
+docker pull yourusername/devops-galaxy:v1
 
 # Run the container
-docker run -p 8000:8000 registry.gitlab.com/<group>/<project>/devops-galaxy:v1
+docker run -p 8000:8000 yourusername/devops-galaxy:v1
 ```
 
 **Result**: The app works without installing Python, Flask, or any dependencies!
@@ -254,7 +266,7 @@ docker run -d -p 8000:8000 devops-galaxy:local
 - Docker installed and configured
 - A working Dockerfile for the Python app
 - Built and run container locally
-- Pushed image to GitLab Container Registry
+- Pushed image to Docker Hub
 - Proven the app is portable across environments
 
 **Next Problem**: *One container is not enough → how do we run multiple services together?*
@@ -297,3 +309,35 @@ run.bat
 **Test the application:**
 - Visit `http://127.0.0.1:8000/`
 - Visit `http://127.0.0.1:8000/healthz`
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Docker Issues:
+
+**1. "Docker is not running"**
+- Start Docker Desktop application
+- Wait for Docker to fully start (green icon in system tray)
+- Run `docker info` to verify Docker is running
+
+**2. "Port 8000 is already in use"**
+- Stop existing containers: `docker stop $(docker ps -q)`
+- Or use a different port: `docker run -p 8001:8000 devops-galaxy:local`
+
+**3. "Permission denied" on build.sh**
+- Run `chmod +x build.sh` to make it executable
+
+**4. "Image not found" when running**
+- Make sure you've built the image first: `./build.sh`
+- Check available images: `docker images`
+
+**5. "Cannot connect to Docker Hub"**
+- Check your internet connection
+- Verify Docker Hub credentials: `docker login`
+- Try again: `docker push yourusername/devops-galaxy:v1`
+
+**6. "Container keeps restarting"**
+- Check container logs: `docker logs devops-galaxy-container`
+- Verify the application code is correct
+- Check if port 8000 is available

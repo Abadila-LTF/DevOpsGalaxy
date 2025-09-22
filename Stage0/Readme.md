@@ -128,7 +128,10 @@ This sets the stage for why we need containerization (Docker) in Stage 1!
 1. **Setup**
     
     ```bash
-    mkdir devops-galaxy && cd devops-galaxy
+    # Navigate to Stage0 directory (if not already there)
+    cd Stage0
+    
+    # Create virtual environment
     python -m venv venv
     source venv/bin/activate  # Linux/Mac
     venv\Scripts\activate     # Windows
@@ -146,15 +149,17 @@ This sets the stage for why we need containerization (Docker) in Stage 1!
     python app.py
     ```
     
-    Test:
-    - `http://127.0.0.1:8000/` → returns JSON
-    - `http://127.0.0.1:8000/healthz` → returns "ok"
+    Test the endpoints:
+    - `http://127.0.0.1:8000/` → returns JSON: `{"message":"Hello from DevOps Galaxy!"}`
+    - `http://127.0.0.1:8000/healthz` → returns: `ok`
 
 4. **Run Tests**
     
     ```bash
     pytest -q
     ```
+    
+    Expected output: `2 passed`
 
 ---
 
@@ -183,6 +188,7 @@ This sets the stage for why we need containerization (Docker) in Stage 1!
 - [`requirements.txt`](./requirements.txt) - Python dependencies
 - [`app.py`](./app.py) - Main Flask application
 - [`tests/test_app.py`](./tests/test_app.py) - Unit tests
+- [`tests/__init__.py`](./tests/__init__.py) - Tests package initialization
 - [`setup.sh`](./setup.sh) - Environment setup script (Linux/Mac)
 - [`setup.bat`](./setup.bat) - Environment setup script (Windows)
 
@@ -205,5 +211,38 @@ setup.bat
 
 Then start the application:
 ```bash
+# Activate virtual environment first
+source venv/bin/activate  # Linux/Mac
+# or
+venv\Scripts\activate     # Windows
+
+# Start the application
 python app.py
 ```
+
+Test the application:
+- Visit `http://127.0.0.1:8000/` in your browser
+- Visit `http://127.0.0.1:8000/healthz` for health check
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Issues:
+
+**1. "ModuleNotFoundError: No module named 'app'"**
+- Make sure you're in the Stage0 directory
+- Ensure the virtual environment is activated
+- The `tests/__init__.py` file should exist
+
+**2. "Port 8000 already in use"**
+- Stop any existing Flask applications
+- Use `pkill -f "python app.py"` to stop background processes
+- Or change the port in `app.py` if needed
+
+**3. "Permission denied" on setup.sh**
+- Run `chmod +x setup.sh` to make it executable
+
+**4. Virtual environment not activating**
+- Make sure you're using the correct path: `source venv/bin/activate`
+- On Windows: `venv\Scripts\activate.bat`
